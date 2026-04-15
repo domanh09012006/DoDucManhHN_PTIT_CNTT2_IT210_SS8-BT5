@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Tao Tour</title>
+    </head>
+    <body>
+        <h2>Form Tao Tour Du Lich</h2>
+
+        <form th:action="@{/tour/create}" th:object="${tour}" method="post">
+
+            <div th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="color: red;"></p>
+            </div>
+
+            <div>
+                <label>Ma Tour:</label>
+                <input type="text" th:field="*{tourCode}" />
+                <span th:errors="*{tourCode}" style="color: red;"></span>
+            </div>
+
+            <div>
+                <label>Gia nguoi lon:</label>
+                <input type="number" th:field="*{adultPrice}" />
+                <span th:errors="*{adultPrice}" style="color: red;"></span>
+            </div>
+
+            <div>
+                <label>Gia tre em:</label>
+                <input type="number" th:field="*{childPrice}" />
+                <span th:errors="*{childPrice}" style="color: red;"></span>
+            </div>
+
+            <div>
+                <label>Ngay khoi hanh:</label>
+                <input type="date" th:field="*{startDate}" />
+                <span th:errors="*{startDate}" style="color: red;"></span>
+            </div>
+
+            <div>
+                <label>Ngay ket thuc:</label>
+                <input type="date" th:field="*{endDate}" />
+                <span th:errors="*{endDate}" style="color: red;"></span>
+            </div>
+
+            <button type="submit">Tao Tour</button>
+        </form>
+    </body>
+</html>
